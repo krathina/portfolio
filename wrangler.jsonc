@@ -7,8 +7,8 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  // Email sending for the contact form. Sender and recipient are set as
-  // Worker variables in the Cloudflare dashboard, not here.
+  // Email sending for the contact form. Sender, recipient and the Turnstile
+  // secret are Worker secrets in the Cloudflare dashboard, not here.
   "send_email": [{ "name": "EMAIL" }],
   "routes": [
     { "pattern": "kalidassrathinam.com", "custom_domain": true },

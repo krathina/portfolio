@@ -5,8 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalidass Rathinam | Senior Engineering Manager</title>
 <meta name="description" content="Kalidass Rathinam, Senior Engineering Manager in Espoo, Finland. Engineering leadership, AI engineering and agentic systems, evaluation, quality and reliability.">
+<link rel="canonical" href="https://kalidassrathinam.com/">
+<!-- Link previews (LinkedIn, Slack, WhatsApp, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kalidass Rathinam">
+<meta property="og:url" content="https://kalidassrathinam.com/">
+<meta property="og:title" content="Kalidass Rathinam | Senior Engineering Manager">
+<meta property="og:description" content="Kalidass Rathinam, Senior Engineering Manager in Espoo, Finland. Engineering leadership, AI engineering and agentic systems, evaluation, quality and reliability.">
+<meta property="og:image" content="https://kalidassrathinam.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kalidass Rathinam, Senior Engineering Manager, AI Engineering and Agentic Systems">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=1.2">
+<link rel="stylesheet" href="assets/site.css?v=1.3">
 </head>
 <body>
 <header><div class="wrap nav">
@@ -98,9 +110,12 @@
         <label>Name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>
         <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
       </div>
+      <label><span>Subject <span class="optional">(optional)</span></span><input name="subject" type="text" maxlength="150"></label>
       <label>Message<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
       <!-- Spam trap: hidden from people, bots tend to fill it -->
       <label class="trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <!-- Cloudflare Turnstile spam check; usually invisible -->
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGk_JDIM1aO-VS3o" data-theme="dark" data-appearance="interaction-only"></div>
       <div class="formfoot">
         <button class="button" type="submit">Send message <span aria-hidden="true">→</span></button>
         <p id="formstatus" class="formstatus" role="status" aria-live="polite"></p>
@@ -129,6 +144,7 @@
   <span><a href="https://www.linkedin.com/in/krathinam/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/krathina" target="_blank" rel="noopener">GitHub</a> · <a href="#home">Back to top ↑</a></span>
 </div></footer>
 
-<script src="assets/site.js?v=1.2"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="assets/site.js?v=1.3"></script>
 </body>
 </html>

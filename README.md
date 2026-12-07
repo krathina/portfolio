@@ -17,4 +17,5 @@ The contact form needs Cloudflare to send email, so locally it shows "not connec
 ## Deploy
 
 Cloudflare Workers Builds deploys `main` on every push (`npx wrangler deploy`).
-The contact form needs two Worker variables set in the Cloudflare dashboard: `CONTACT_FROM` and `CONTACT_TO` (secret).
+The contact form needs these Worker secrets, set in the Cloudflare dashboard: `CONTACT_FROM`, `CONTACT_TO` and
+`TURNSTILE_SECRET` (Turnstile spam check; the matching site key is in `public/index.html`).

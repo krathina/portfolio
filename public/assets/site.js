@@ -214,12 +214,14 @@ form.addEventListener('submit', async e => {
   try {
     const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
     if (res.ok) { form.reset(); say('Thanks, your message was sent. I\'ll get back to you soon.', 'ok'); }
+    else if (res.status === 403) say('The security check failed. Please reload the page and try again.', 'err');
     else if (res.status === 404 || res.status === 405 || res.status === 501) say('The form isn\'t connected yet (local preview). Please use LinkedIn for now.', 'err');
     else say('Sorry, the message couldn\'t be sent. Please try again or reach me on LinkedIn.', 'err');
   } catch {
     say('Sorry, the message couldn\'t be sent. Please try again or reach me on LinkedIn.', 'err');
   } finally {
     button.disabled = false;
+    window.turnstile?.reset(); // a Turnstile token works once; get a fresh one for the next send
   }
 });
 form.addEventListener('input', e => { if (e.target.hasAttribute('aria-invalid')) e.target.removeAttribute('aria-invalid'); });

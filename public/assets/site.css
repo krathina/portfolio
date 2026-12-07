@@ -20,6 +20,7 @@
 .contactform input,.contactform textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:11px 13px;font:inherit;font-size:15px;font-weight:400;resize:vertical}
 .contactform input:focus,.contactform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #4de1ec1f}
 .contactform [aria-invalid=true]{border-color:#f16a67}
+.contactform .optional{font-weight:400;color:#8c929c}
 .contactform .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .formfoot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .formstatus{margin:0;font-size:14px;color:var(--muted)}
