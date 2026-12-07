@@ -1,0 +1,20 @@
+// Entry point. Static files in public/ are served by Cloudflare directly;
+// this Worker only runs for /api/* (see run_worker_first in wrangler.jsonc).
+import { handleContact } from './contact.js';
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+
+    if (pathname === '/api/contact') {
+      if (request.method !== 'POST') {
+        return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
+      }
+      return handleContact(request, env);
+    }
+
+    if (pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
+
+    return env.ASSETS.fetch(request);
+  },
+};
