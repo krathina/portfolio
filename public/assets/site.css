@@ -27,3 +27,7 @@
 .button[disabled]{opacity:.6;cursor:wait;transform:none}
 .orlinks{text-align:center;color:var(--muted);font-size:14px;margin:34px 0 12px}
 @media(max-width:700px){.formrow{grid-template-columns:1fr}.contactform{padding:20px}}
+/* Logo icon next to the name */
+.logo{display:inline-flex;align-items:center;gap:12px}
+.logo img{width:30px;height:30px;display:block;flex-shrink:0}
+@media(max-width:700px){.logo{gap:9px}.logo img{width:24px;height:24px}}
